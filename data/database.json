@@ -1,0 +1,231 @@
+{
+  "siteSettings": {
+    "siteName": "Tea Hills Dental Retreat",
+    "tagline": "Smile Brighter, Travel Farther",
+    "phone": "+977-9816313246",
+    "email": "tbijay9@gmail.com",
+    "whatsapp": "9779816313246",
+    "address": "Ilam, Nepal",
+    "founder": "Dr. Bijay Thakur (BDS)",
+    "aboutText": "Tea Hills Dental Retreat combines world-class dental care with the serene beauty of Nepal's famous tea gardens. Founded by Dr. Bijay Thakur, we offer a unique healing experience where patients receive top-quality dental treatments while enjoying the peaceful surroundings of Ilam.",
+    "mission": "To provide affordable, high-quality dental care combined with unforgettable travel experiences in the heart of Nepal's tea country.",
+    "socialLinks": {
+      "facebook": "https://facebook.com/teahillsdental",
+      "instagram": "https://instagram.com/teahillsdental",
+      "youtube": "https://youtube.com/@teahillsdental",
+      "tiktok": "https://tiktok.com/@teahillsdental"
+    }
+  },
+  "services": [
+    {
+      "id": "srv001",
+      "category": "Cosmetic Dentistry",
+      "icon": "✨",
+      "items": [
+        {"name": "Veneers", "price": 15000, "duration": "2-3 visits", "description": "Transform your smile with premium porcelain veneers"},
+        {"name": "Teeth Whitening", "price": 5000, "duration": "1 hour", "description": "Professional whitening for a brighter smile"},
+        {"name": "Smile Makeover", "price": 50000, "duration": "Multiple visits", "description": "Complete smile transformation"}
+      ],
+      "active": true
+    },
+    {
+      "id": "srv002",
+      "category": "Restorative Dentistry",
+      "icon": "🦷",
+      "items": [
+        {"name": "Dental Crowns", "price": 8000, "duration": "2 visits", "description": "High-quality zirconia or ceramic crowns"},
+        {"name": "Bridges", "price": 20000, "duration": "2-3 visits", "description": "Replace missing teeth with fixed bridges"},
+        {"name": "Dental Implants", "price": 45000, "duration": "3-6 months", "description": "Permanent tooth replacement solution"}
+      ],
+      "active": true
+    },
+    {
+      "id": "srv003",
+      "category": "General Care",
+      "icon": "🩺",
+      "items": [
+        {"name": "Dental Checkup", "price": 500, "duration": "30 mins", "description": "Comprehensive oral examination"},
+        {"name": "Cleaning & Scaling", "price": 1500, "duration": "45 mins", "description": "Professional teeth cleaning"},
+        {"name": "Root Canal Treatment", "price": 6000, "duration": "1-2 visits", "description": "Save infected teeth with RCT"}
+      ],
+      "active": true
+    },
+    {
+      "id": "srv004",
+      "category": "Emergency Services",
+      "icon": "🚨",
+      "items": [
+        {"name": "Emergency Consultation", "price": 1000, "duration": "Immediate", "description": "Quick relief for dental emergencies"},
+        {"name": "Pain Management", "price": 800, "duration": "Same day", "description": "Immediate pain relief treatment"},
+        {"name": "Tooth Extraction", "price": 1500, "duration": "30 mins", "description": "Safe and painless extraction"}
+      ],
+      "active": true
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg001",
+      "name": "Basic Package",
+      "subtitle": "Smile & Tea Tour",
+      "price": 20000,
+      "priceUSD": 150,
+      "duration": "1-2 Days",
+      "featured": false,
+      "includes": [
+        "Dental Consultation",
+        "Teeth Cleaning & Scaling",
+        "Guided Tea Garden Tour",
+        "Local Lunch Experience"
+      ],
+      "description": "Perfect introduction to dental tourism in Ilam",
+      "active": true
+    },
+    {
+      "id": "pkg002",
+      "name": "Premium Package",
+      "subtitle": "Dental Fix & Explore",
+      "price": 33000,
+      "priceUSD": 250,
+      "duration": "2-3 Days",
+      "featured": true,
+      "includes": [
+        "Multiple Dental Treatments",
+        "2-Day Ilam Tour",
+        "1 Night Homestay",
+        "Airport/Border Pickup",
+        "All Meals Included",
+        "Antu Danda Sunrise Trip"
+      ],
+      "description": "Most popular choice for dental tourists",
+      "active": true
+    },
+    {
+      "id": "pkg003",
+      "name": "Luxury Package",
+      "subtitle": "Tea Garden Smile Retreat",
+      "price": 53000,
+      "priceUSD": 400,
+      "duration": "3-5 Days",
+      "featured": false,
+      "includes": [
+        "Full Smile Makeover",
+        "3-Night Premium Hotel Stay",
+        "Complete Ilam Tour Package",
+        "Spa & Wellness Session",
+        "Personal Guide & Driver",
+        "Organic Food Experience",
+        "Photography Session",
+        "Complimentary Souvenirs"
+      ],
+      "description": "Ultimate dental wellness retreat experience",
+      "active": true
+    }
+  ],
+  "tourExperiences": [
+    {
+      "id": "tour001",
+      "name": "Kanyam Tea Garden Tour",
+      "description": "Walk through the famous tea gardens and learn about organic tea processing",
+      "duration": "3 hours",
+      "image": "tea-garden.jpg",
+      "active": true
+    },
+    {
+      "id": "tour002",
+      "name": "Antu Danda Sunrise",
+      "description": "Witness breathtaking sunrise views over the Himalayan peaks",
+      "duration": "Half day",
+      "image": "sunrise.jpg",
+      "active": true
+    },
+    {
+      "id": "tour003",
+      "name": "Mai Pokhari Lake Visit",
+      "description": "Sacred lake surrounded by pristine forest",
+      "duration": "Full day",
+      "image": "lake.jpg",
+      "active": true
+    },
+    {
+      "id": "tour004",
+      "name": "Cultural Village Experience",
+      "description": "Experience local Limbu culture, dance, and traditional cuisine",
+      "duration": "Half day",
+      "image": "village.jpg",
+      "active": true
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test001",
+      "name": "Rajesh Kumar",
+      "location": "Siliguri, India",
+      "rating": 5,
+      "text": "Amazing experience! Got my dental implants done at half the cost of India, and the tea garden tour was a bonus. Dr. Bijay is very professional.",
+      "treatment": "Dental Implants",
+      "date": "2025-01-15",
+      "active": true
+    },
+    {
+      "id": "test002",
+      "name": "Sarah Mitchell",
+      "location": "Australia (NRN)",
+      "rating": 5,
+      "text": "I combined my Nepal visit with a complete smile makeover. The clinic is modern, clean, and the staff speaks excellent English. Highly recommend!",
+      "treatment": "Smile Makeover",
+      "date": "2025-02-20",
+      "active": true
+    },
+    {
+      "id": "test003",
+      "name": "Priya Sharma",
+      "location": "Kathmandu, Nepal",
+      "rating": 5,
+      "text": "Traveled from Kathmandu specifically for this. The package deal with the homestay was wonderful. My teeth look perfect now!",
+      "treatment": "Veneers",
+      "date": "2025-03-10",
+      "active": true
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK001",
+      "customerName": "Demo Customer",
+      "email": "demo@example.com",
+      "phone": "+91-9876543210",
+      "package": "Premium Package",
+      "preferredDate": "2025-02-15",
+      "message": "I need dental implants and would love to explore Ilam",
+      "status": "pending",
+      "createdAt": "2025-01-20T10:30:00Z"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "INQ001",
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "+1-555-1234",
+      "subject": "Pricing for Veneers",
+      "message": "Hi, I'm interested in getting veneers. Can you provide more details about the procedure and total cost including stay?",
+      "status": "new",
+      "createdAt": "2025-01-22T14:20:00Z"
+    }
+  ],
+  "gallery": [
+    {"id": "gal001", "title": "Modern Treatment Room", "category": "clinic", "active": true},
+    {"id": "gal002", "title": "Tea Gardens View", "category": "tour", "active": true},
+    {"id": "gal003", "title": "Smile Transformation", "category": "beforeafter", "active": true},
+    {"id": "gal004", "title": "Antu Danda Sunrise", "category": "tour", "active": true}
+  ],
+  "stats": {
+    "totalPatients": 150,
+    "countriesServed": 8,
+    "yearsExperience": 5,
+    "successRate": 99
+  },
+  "adminCredentials": {
+    "username": "admin",
+    "password": "teahills2025"
+  }
+}

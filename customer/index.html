@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tea Hills Dental Retreat | Dental Tourism in Nepal</title>
+    <meta name="description" content="Experience world-class dental care combined with Nepal's beautiful tea gardens. Affordable dental tourism packages in Ilam, Nepal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5d3a;
+            --primary-light: #2d8f5c;
+            --primary-dark: #0f3d26;
+            --accent: #e8a54b;
+            --accent-light: #f5c77d;
+            --cream: #faf8f5;
+            --cream-dark: #f0ebe3;
+            --text: #2c3e2d;
+            --text-light: #5a6b5b;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(26, 93, 58, 0.1);
+            --shadow-lg: 0 10px 40px rgba(26, 93, 58, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .loader-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            padding: 0.75rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+            transition: color 0.3s;
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--primary);
+        }
+
+        .nav-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav.scrolled .nav-logo-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .nav.scrolled .nav-toggle span {
+            background: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(232, 165, 75, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease 0.3s both;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .hero-card-title {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .hero-card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .hero-features {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+        }
+
+        .hero-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--white);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            font-size: 0.9rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-badge.top {
+            top: -20px;
+            right: -20px;
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .floating-badge.bottom {
+            bottom: -15px;
+            left: -15px;
+            color: var(--primary);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .service-items {
+            list-style: none;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(26, 93, 58, 0.1);
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item-icon {
+            color: var(--primary);
+        }
+
+        .service-item-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .service-item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Packages Section */
+        .packages {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+        }
+
+        .packages-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .package-card.featured {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .package-card.featured::before {
+            content: '⭐ Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.5rem 3rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .package-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .package-subtitle {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .package-price {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            background: var(--cream);
+        }
+
+        .package-price-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .package-price-currency {
+            font-size: 1.25rem;
+            vertical-align: super;
+        }
+
+        .package-price-usd {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .package-duration {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .package-body {
+            padding: 2rem;
+        }
+
+        .package-includes {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .package-includes li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+
+        .package-includes li::before {
+            content: '✓';
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .package-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Tours Section */
+        .tours {
+            background: var(--white);
+        }
+
+        .tours-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tour-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tour-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .tour-content {
+            padding: 1.5rem;
+        }
+
+        .tour-name {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .tour-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tour-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            font-size: 40rem;
+            font-family: serif;
+            opacity: 0.05;
+            top: -100px;
+            left: -50px;
+            line-height: 1;
+        }
+
+        .testimonials .section-badge {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonials .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-info p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-rating {
+            color: var(--accent);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-treatment {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 8rem;
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--accent);
+            color: var(--text);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image-badge-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-image-badge-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .about-feature h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary-dark);
+        }
+
+        .about-feature p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .contact-item-text {
+            flex: 1;
+        }
+
+        .contact-item-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .contact-item-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .contact-item-value a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .contact-social a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .contact-form-wrapper {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid transparent;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 93, 58, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            justify-content: center;
+            font-size: 1.05rem;
+            padding: 1rem 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                color: var(--text);
+                padding: 0.75rem 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.featured {
+                transform: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-badge {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">🦷🍃</div>
+            <p>Loading Tea Hills...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🦷</div>
+                <span class="nav-logo-text" id="nav-site-name">Tea Hills Dental Retreat</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#tours">Tours</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Book Now</a>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>🌿</span>
+                    <span>Dental Tourism in Nepal</span>
+                </div>
+                <h1 id="hero-title">Smile Brighter,<br><span>Travel Farther</span></h1>
+                <p class="hero-tagline" id="hero-tagline">Experience world-class dental care combined with the serene beauty of Nepal's famous tea gardens in Ilam.</p>
+                <div class="hero-stats" id="hero-stats">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="hero-buttons">
+                    <a href="#packages" class="btn btn-primary">View Packages →</a>
+                    <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="floating-badge top">Save up to 70%</div>
+                    <div class="floating-badge bottom">✓ 99% Success Rate</div>
+                    <div class="hero-card-header">
+                        <div class="hero-card-icon">🦷</div>
+                        <div>
+                            <div class="hero-card-title">Why Choose Us?</div>
+                            <div class="hero-card-subtitle">Dental + Tourism Combined</div>
+                        </div>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">💰</div>
+                            <span>Affordable World-Class Treatment</span>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">🌄</div>
+                            <span>Scenic Tea Garden Location</span>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">🏨</div>
+                            <span>Complete Travel Packages</span>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="hero-feature-icon">👨‍⚕️</div>
+                            <span>Expert Dental Care</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="section-header">
+            <span class="section-badge">Our Services</span>
+            <h2 class="section-title">Comprehensive Dental Care</h2>
+            <p class="section-subtitle">From routine checkups to complete smile makeovers, we offer a full range of dental services</p>
+        </div>
+        <div class="services-grid" id="services-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section packages" id="packages">
+        <div class="section-header">
+            <span class="section-badge">Tourism Packages</span>
+            <h2 class="section-title">Dental + Travel Packages</h2>
+            <p class="section-subtitle">Combine your dental treatment with an unforgettable Ilam experience</p>
+        </div>
+        <div class="packages-grid" id="packages-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Tours Section -->
+    <section class="section tours" id="tours">
+        <div class="section-header">
+            <span class="section-badge">Explore Ilam</span>
+            <h2 class="section-title">Tourism Experiences</h2>
+            <p class="section-subtitle">Discover the natural beauty and rich culture of Nepal's tea country</p>
+        </div>
+        <div class="tours-grid" id="tours-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="section-header">
+            <span class="section-badge">Reviews</span>
+            <h2 class="section-title">What Our Patients Say</h2>
+            <p class="section-subtitle">Real experiences from our dental tourism guests</p>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div class="about-image-main">👨‍⚕️</div>
+                <div class="about-image-badge">
+                    <div class="about-image-badge-value" id="years-exp">5+</div>
+                    <div class="about-image-badge-label">Years Experience</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Meet <span id="founder-name">Dr. Bijay Thakur</span></h2>
+                <p id="about-text">Tea Hills Dental Retreat combines world-class dental care with the serene beauty of Nepal's famous tea gardens. Founded by Dr. Bijay Thakur, we offer a unique healing experience where patients receive top-quality dental treatments while enjoying the peaceful surroundings of Ilam.</p>
+                <p id="mission-text">Our mission is to provide affordable, high-quality dental care combined with unforgettable travel experiences in the heart of Nepal's tea country.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🎓</div>
+                        <div>
+                            <h4>Qualified Expert</h4>
+                            <p>BDS from reputed university</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🏥</div>
+                        <div>
+                            <h4>Modern Clinic</h4>
+                            <p>Latest dental equipment</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🌍</div>
+                        <div>
+                            <h4>International Patients</h4>
+                            <p>Serving global visitors</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">💚</div>
+                        <div>
+                            <h4>Patient First</h4>
+                            <p>Compassionate care always</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>Ready to start your dental tourism journey? Contact us today for a free consultation and personalized package quote.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-text">
+                            <div class="contact-item-label">Location</div>
+                            <div class="contact-item-value" id="contact-address">Ilam, Nepal</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-text">
+                            <div class="contact-item-label">Phone / WhatsApp</div>
+                            <div class="contact-item-value"><a href="tel:+977-9816313246" id="contact-phone">+977-9816313246</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div class="contact-item-text">
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value"><a href="mailto:tbijay9@gmail.com" id="contact-email">tbijay9@gmail.com</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-social" id="contact-social">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <form class="contact-form" id="booking-form">
+                    <h3>Book Your Visit</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone / WhatsApp *</label>
+                            <input type="tel" name="phone" required placeholder="+91-XXXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" name="date">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Package</label>
+                        <select name="package" id="package-select">
+                            <option value="">Choose a package...</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea name="message" placeholder="Tell us about your dental needs and travel preferences..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit">
+                        Submit Booking Request →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3 id="footer-site-name">🦷 Tea Hills Dental Retreat</h3>
+                    <p>Combining world-class dental care with Nepal's natural beauty. Your smile journey starts here in the serene tea gardens of Ilam.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#tours">Tours</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Cosmetic Dentistry</a></li>
+                        <li><a href="#services">Dental Implants</a></li>
+                        <li><a href="#services">Smile Makeover</a></li>
+                        <li><a href="#services">Emergency Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+977-9816313246" id="footer-phone">+977-9816313246</a></li>
+                        <li><a href="mailto:tbijay9@gmail.com" id="footer-email">tbijay9@gmail.com</a></li>
+                        <li><span id="footer-address">Ilam, Nepal</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Tea Hills Dental Retreat. All rights reserved.</p>
+                <p>Designed with ❤️ for beautiful smiles</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/9779816313246" target="_blank" class="whatsapp-float" id="whatsapp-btn" title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <!-- Booking Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎉 Booking Submitted!</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 1.5rem;">
+                    Thank you for your interest in Tea Hills Dental Retreat!
+                </p>
+                <p style="text-align: center; color: var(--text-light);">
+                    We've received your booking request and will contact you within 24 hours to confirm your appointment and discuss your personalized package.
+                </p>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://wa.me/9779816313246" target="_blank" class="btn btn-primary">
+                        💬 Chat on WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load data from Admin's localStorage or fallback to JSON
+        const STORAGE_KEY = 'teahills_fulldata';
+        let siteData = null;
+
+        // Load data - First check localStorage (admin data), then JSON fallback
+        async function loadData() {
+            // Try to load from admin's localStorage first
+            const adminData = localStorage.getItem(STORAGE_KEY);
+            if (adminData) {
+                const data = JSON.parse(adminData);
+                // Convert admin data structure to customer site structure
+                siteData = {
+                    siteSettings: {
+                        siteName: data.branding?.siteName || "Tea Hills Dental Retreat",
+                        tagline: data.branding?.tagline || "Smile Brighter, Travel Farther",
+                        phone: data.contact?.phone || "+977-9816313246",
+                        email: data.contact?.email || "tbijay9@gmail.com",
+                        whatsapp: data.contact?.whatsapp || "9779816313246",
+                        address: data.branding?.address || "Ilam, Nepal",
+                        founder: data.about?.founder + (data.about?.qualification ? ` (${data.about.qualification})` : '') || "Dr. Bijay Thakur (BDS)",
+                        aboutText: data.about?.text || '',
+                        mission: data.about?.mission || '',
+                        socialLinks: data.social || {}
+                    },
+                    hero: data.hero || {},
+                    services: data.services || [],
+                    packages: data.packages || [],
+                    tourExperiences: data.tours || [],
+                    testimonials: data.testimonials || [],
+                    stats: data.stats || { totalPatients: 150, countriesServed: 8, yearsExperience: 5, successRate: 99 }
+                };
+                renderPage();
+                return;
+            }
+            
+            // Fallback to JSON file
+            try {
+                const response = await fetch('../data/database.json');
+                if (!response.ok) throw new Error('Failed to load data');
+                const jsonData = await response.json();
+                siteData = jsonData;
+                renderPage();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                loadFallbackData();
+            }
+        }
+
+        // Fallback data if JSON fails to load
+        function loadFallbackData() {
+            siteData = {
+                siteSettings: {
+                    siteName: "Tea Hills Dental Retreat",
+                    tagline: "Smile Brighter, Travel Farther",
+                    phone: "+977-9816313246",
+                    email: "tbijay9@gmail.com",
+                    whatsapp: "9779816313246",
+                    address: "Ilam, Nepal",
+                    founder: "Dr. Bijay Thakur (BDS)"
+                },
+                services: [],
+                packages: [],
+                tourExperiences: [],
+                testimonials: [],
+                stats: { totalPatients: 150, countriesServed: 8, yearsExperience: 5, successRate: 99 }
+            };
+            renderPage();
+        }
+
+        // Render all page sections
+        function renderPage() {
+            renderSiteSettings();
+            renderStats();
+            renderServices();
+            renderPackages();
+            renderTours();
+            renderTestimonials();
+            hideLoader();
+        }
+
+        // Render site settings
+        function renderSiteSettings() {
+            const s = siteData.siteSettings;
+            const h = siteData.hero || {};
+            
+            document.title = `${s.siteName} | Dental Tourism in Nepal`;
+            document.getElementById('nav-site-name').textContent = s.siteName;
+            document.getElementById('footer-site-name').textContent = `🦷 ${s.siteName}`;
+            document.getElementById('founder-name').textContent = s.founder;
+            document.getElementById('about-text').textContent = s.aboutText || '';
+            document.getElementById('mission-text').textContent = s.mission || '';
+            
+            // Hero section - use admin data if available
+            if (h.title1 || h.title2) {
+                document.getElementById('hero-title').innerHTML = `${h.title1 || 'Smile Brighter,'}<br><span>${h.title2 || 'Travel Farther'}</span>`;
+            }
+            if (h.description) {
+                document.getElementById('hero-tagline').textContent = h.description;
+            }
+            
+            // Contact info
+            document.getElementById('contact-address').textContent = s.address;
+            document.getElementById('contact-phone').textContent = s.phone;
+            document.getElementById('contact-phone').href = `tel:${s.phone}`;
+            document.getElementById('contact-email').textContent = s.email;
+            document.getElementById('contact-email').href = `mailto:${s.email}`;
+            
+            // Footer
+            document.getElementById('footer-phone').textContent = s.phone;
+            document.getElementById('footer-email').textContent = s.email;
+            document.getElementById('footer-address').textContent = s.address;
+            
+            // WhatsApp
+            document.getElementById('whatsapp-btn').href = `https://wa.me/${s.whatsapp}`;
+            
+            // Social links
+            const socialContainer = document.getElementById('contact-social');
+            const socialIcons = { facebook: '📘', instagram: '📷', youtube: '📺', tiktok: '🎵' };
+            socialContainer.innerHTML = '';
+            
+            if (s.socialLinks) {
+                Object.entries(s.socialLinks).forEach(([platform, url]) => {
+                    if (url) {
+                        socialContainer.innerHTML += `
+                            <a href="${url}" target="_blank" title="${platform}">${socialIcons[platform] || '🔗'}</a>
+                        `;
+                    }
+                });
+            }
+        }
+
+        // Render stats
+        function renderStats() {
+            const stats = siteData.stats;
+            const container = document.getElementById('hero-stats');
+            
+            container.innerHTML = `
+                <div class="hero-stat">
+                    <div class="hero-stat-value">${stats.totalPatients}+</div>
+                    <div class="hero-stat-label">Happy Patients</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">${stats.countriesServed}+</div>
+                    <div class="hero-stat-label">Countries Served</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">${stats.successRate}%</div>
+                    <div class="hero-stat-label">Success Rate</div>
+                </div>
+            `;
+            
+            document.getElementById('years-exp').textContent = `${stats.yearsExperience}+`;
+        }
+
+        // Render services
+        function renderServices() {
+            const container = document.getElementById('services-grid');
+            const services = siteData.services.filter(s => s.active !== false);
+            
+            container.innerHTML = services.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">${service.icon}</div>
+                    <h3 class="service-title">${service.category}</h3>
+                    <ul class="service-items">
+                        ${service.items.map(item => `
+                            <li class="service-item">
+                                <span class="service-item-icon">✓</span>
+                                <span class="service-item-name">${item.name}</span>
+                                <span class="service-item-price">NPR ${item.price.toLocaleString()}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        // Render packages
+        function renderPackages() {
+            const container = document.getElementById('packages-grid');
+            const packageSelect = document.getElementById('package-select');
+            const packages = siteData.packages.filter(p => p.active !== false);
+            
+            container.innerHTML = packages.map(pkg => `
+                <div class="package-card ${pkg.featured ? 'featured' : ''}">
+                    <div class="package-header">
+                        <h3 class="package-name">${pkg.name}</h3>
+                        <p class="package-subtitle">${pkg.subtitle}</p>
+                    </div>
+                    <div class="package-price">
+                        <div class="package-price-value">
+                            <span class="package-price-currency">NPR</span>
+                            ${pkg.price.toLocaleString()}
+                        </div>
+                        <div class="package-price-usd">~$${pkg.priceUSD} USD</div>
+                        <span class="package-duration">${pkg.duration}</span>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-includes">
+                            ${pkg.includes.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                        <a href="#contact" class="btn btn-primary package-btn">Book This Package</a>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Update package select dropdown
+            packageSelect.innerHTML = '<option value="">Choose a package...</option>' +
+                packages.map(pkg => `<option value="${pkg.name}">${pkg.name} - NPR ${pkg.price.toLocaleString()}</option>`).join('');
+        }
+
+        // Render tours
+        function renderTours() {
+            const container = document.getElementById('tours-grid');
+            const tours = siteData.tourExperiences.filter(t => t.active !== false);
+            const tourIcons = ['🍃', '🌄', '🏞️', '🎭', '🌺', '⛰️'];
+            
+            container.innerHTML = tours.map((tour, i) => `
+                <div class="tour-card">
+                    <div class="tour-image">${tourIcons[i % tourIcons.length]}</div>
+                    <div class="tour-content">
+                        <h3 class="tour-name">${tour.name}</h3>
+                        <p class="tour-description">${tour.description}</p>
+                        <span class="tour-duration">⏱️ ${tour.duration}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render testimonials
+        function renderTestimonials() {
+            const container = document.getElementById('testimonials-grid');
+            const testimonials = siteData.testimonials.filter(t => t.active !== false);
+            
+            container.innerHTML = testimonials.map(test => `
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">${test.name.charAt(0)}</div>
+                        <div class="testimonial-info">
+                            <h4>${test.name}</h4>
+                            <p>${test.location}</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">${'★'.repeat(test.rating)}${'☆'.repeat(5 - test.rating)}</div>
+                    <p class="testimonial-text">"${test.text}"</p>
+                    <span class="testimonial-treatment">${test.treatment}</span>
+                </div>
+            `).join('');
+        }
+
+        // Hide loader
+        function hideLoader() {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        }
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile nav toggle
+        document.getElementById('nav-toggle').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+
+        // Form submission
+        document.getElementById('booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const booking = {
+                id: 'BK' + Date.now(),
+                customerName: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                preferredDate: formData.get('date'),
+                package: formData.get('package'),
+                message: formData.get('message'),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Store in localStorage for demo (in production, send to API)
+            const bookings = JSON.parse(localStorage.getItem('teahills_bookings') || '[]');
+            bookings.push(booking);
+            localStorage.setItem('teahills_bookings', JSON.stringify(bookings));
+            
+            // Show success modal
+            document.getElementById('success-modal').classList.add('active');
+            e.target.reset();
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('success-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
